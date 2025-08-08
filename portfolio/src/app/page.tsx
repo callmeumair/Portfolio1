@@ -12,24 +12,26 @@ import {
   Globe,
   Smartphone,
   Cloud,
-  Zap
+  Zap,
+  ArrowRight,
+  Sparkles
 } from 'lucide-react';
 import Navigation from '@/components/Navigation';
 
 export default function Home() {
   const skills = [
-    { name: 'React', icon: Code, category: 'Frontend' },
-    { name: 'Next.js', icon: Globe, category: 'Frontend' },
-    { name: 'TypeScript', icon: Code, category: 'Frontend' },
-    { name: 'Node.js', icon: Database, category: 'Backend' },
-    { name: 'PostgreSQL', icon: Database, category: 'Backend' },
-    { name: 'MongoDB', icon: Database, category: 'Backend' },
-    { name: 'AWS', icon: Cloud, category: 'DevOps' },
-    { name: 'Docker', icon: Cloud, category: 'DevOps' },
-    { name: 'GraphQL', icon: Zap, category: 'Backend' },
-    { name: 'React Native', icon: Smartphone, category: 'Mobile' },
-    { name: 'Tailwind CSS', icon: Code, category: 'Frontend' },
-    { name: 'Python', icon: Code, category: 'Backend' },
+    { name: 'React', icon: Code, category: 'Frontend', color: 'from-blue-500 to-cyan-500' },
+    { name: 'Next.js', icon: Globe, category: 'Frontend', color: 'from-black to-gray-800' },
+    { name: 'TypeScript', icon: Code, category: 'Frontend', color: 'from-blue-600 to-blue-800' },
+    { name: 'Node.js', icon: Database, category: 'Backend', color: 'from-green-500 to-green-700' },
+    { name: 'PostgreSQL', icon: Database, category: 'Backend', color: 'from-blue-400 to-blue-600' },
+    { name: 'MongoDB', icon: Database, category: 'Backend', color: 'from-green-400 to-green-600' },
+    { name: 'AWS', icon: Cloud, category: 'DevOps', color: 'from-orange-500 to-yellow-500' },
+    { name: 'Docker', icon: Cloud, category: 'DevOps', color: 'from-blue-500 to-blue-700' },
+    { name: 'GraphQL', icon: Zap, category: 'Backend', color: 'from-pink-500 to-purple-500' },
+    { name: 'React Native', icon: Smartphone, category: 'Mobile', color: 'from-blue-400 to-blue-600' },
+    { name: 'Tailwind CSS', icon: Code, category: 'Frontend', color: 'from-cyan-400 to-blue-500' },
+    { name: 'Python', icon: Code, category: 'Backend', color: 'from-blue-500 to-yellow-500' },
   ];
 
   const projects = [
@@ -112,13 +114,20 @@ export default function Home() {
 
   return (
     <LazyMotion features={domAnimation}>
-      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
+      <main className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-100/50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-900">
         <Navigation />
         
         {/* Hero Section */}
         <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden px-4 sm:px-6 lg:px-8">
-          <div className="absolute inset-0 animated-bg opacity-20"></div>
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white dark:to-gray-900"></div>
+          {/* Animated Background */}
+          <div className="absolute inset-0">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-purple-600/10 to-pink-600/10 animate-pulse"></div>
+            <div className="absolute top-0 left-0 w-72 h-72 bg-blue-400/20 rounded-full mix-blend-multiply filter blur-xl animate-blob"></div>
+            <div className="absolute top-0 right-0 w-72 h-72 bg-purple-400/20 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-2000"></div>
+            <div className="absolute bottom-0 left-1/2 w-72 h-72 bg-pink-400/20 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000"></div>
+          </div>
+          
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/50 to-white dark:via-gray-900/50 dark:to-gray-900"></div>
           
           <motion.div 
             className="relative z-10 text-center w-full max-w-7xl mx-auto"
@@ -126,29 +135,49 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
+            {/* Sparkles Animation */}
+            <motion.div
+              className="absolute -top-10 left-1/2 transform -translate-x-1/2"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+            >
+              <Sparkles className="w-8 h-8 text-blue-500/50" />
+            </motion.div>
+
+            <motion.div
+              className="mb-6"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+            >
+              <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-2xl">
+                <span className="text-2xl sm:text-4xl font-bold text-white">UP</span>
+              </div>
+            </motion.div>
+
             <motion.h1 
               className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-bold mb-4 sm:mb-6"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <span className="gradient-text">Alex Chen</span>
+              <span className="gradient-text">Umer Patel</span>
             </motion.h1>
             
             <motion.h2 
               className="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-medium text-gray-700 dark:text-gray-300 mb-3 sm:mb-4"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              transition={{ duration: 0.8, delay: 0.6 }}
             >
               Full Stack Developer
             </motion.h2>
             
             <motion.p 
-              className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 max-w-2xl lg:max-w-4xl mx-auto px-4"
+              className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl text-gray-600 dark:text-gray-400 mb-6 sm:mb-8 max-w-2xl lg:max-w-4xl mx-auto px-4 leading-relaxed"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
+              transition={{ duration: 0.8, delay: 0.8 }}
             >
               Crafting exceptional digital experiences with modern technologies. 
               Passionate about clean code, user-centric design, and scalable solutions.
@@ -158,21 +187,22 @@ export default function Home() {
               className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
+              transition={{ duration: 0.8, delay: 1.0 }}
             >
-              <a 
-                href="#contact" 
-                aria-label="Navigate to contact section"
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-300 hover-lift text-sm sm:text-base"
-              >
-                Get In Touch
-              </a>
               <a 
                 href="#projects" 
                 aria-label="Navigate to projects section"
-                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover-lift text-sm sm:text-base"
+                className="group w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-300 hover-lift text-sm sm:text-base flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl"
               >
-                View Projects
+                <span>View Projects</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
+              </a>
+              <a 
+                href="#contact" 
+                aria-label="Navigate to contact section"
+                className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover-lift text-sm sm:text-base shadow-lg hover:shadow-xl"
+              >
+                Get In Touch
               </a>
             </motion.div>
           </motion.div>
@@ -232,7 +262,7 @@ export default function Home() {
                 </p>
               </div>
               
-              <div className="glass rounded-2xl p-6 sm:p-8 lg:p-10 hover-lift">
+              <div className="glass rounded-2xl p-6 sm:p-8 lg:p-10 hover-lift shadow-xl">
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-4 sm:mb-6 text-gray-800 dark:text-gray-200">What I Do</h3>
                 <div className="space-y-3 sm:space-y-4">
                   <div className="flex items-center space-x-3">
@@ -262,7 +292,7 @@ export default function Home() {
         </section>
 
         {/* Skills Section */}
-        <section id="skills" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900">
+        <section id="skills" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
           <div className="max-w-7xl mx-auto">
             <motion.div 
               className="text-center mb-12 sm:mb-16 lg:mb-20"
@@ -286,9 +316,9 @@ export default function Home() {
                 <motion.div
                   key={skill.name}
                   variants={itemVariants}
-                  className="skill-card glass rounded-xl p-4 sm:p-6 text-center group cursor-pointer"
+                  className="skill-card glass rounded-xl p-4 sm:p-6 text-center group cursor-pointer shadow-lg hover:shadow-2xl"
                 >
-                  <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 mx-auto mb-3 sm:mb-4 flex items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg group-hover:scale-110 transition-transform duration-300">
+                  <div className={`w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 mx-auto mb-3 sm:mb-4 flex items-center justify-center bg-gradient-to-br ${skill.color} rounded-lg group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
                     <skill.icon className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-white" />
                   </div>
                   <h3 className="font-semibold text-gray-800 dark:text-gray-200 mb-1 sm:mb-2 text-xs sm:text-sm lg:text-base">{skill.name}</h3>
@@ -324,10 +354,11 @@ export default function Home() {
                 <motion.div
                   key={project.title}
                   variants={itemVariants}
-                  className={`project-card glass rounded-xl overflow-hidden ${project.featured ? 'sm:col-span-2 lg:col-span-2 xl:col-span-2' : ''}`}
+                  className={`project-card glass rounded-xl overflow-hidden shadow-xl hover:shadow-2xl ${project.featured ? 'sm:col-span-2 lg:col-span-2 xl:col-span-2' : ''}`}
                 >
-                  <div className="relative h-32 sm:h-40 md:h-48 lg:h-56 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
-                    <div className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold opacity-20">Project</div>
+                  <div className="relative h-32 sm:h-40 md:h-48 lg:h-56 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-600/20"></div>
+                    <div className="text-white text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold opacity-20 relative z-10">Project</div>
                   </div>
                   
                   <div className="p-4 sm:p-6 lg:p-8">
@@ -349,7 +380,7 @@ export default function Home() {
                       <a 
                         href={project.liveUrl}
                         aria-label={`View live demo of ${project.title}`}
-                        className="flex items-center justify-center space-x-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg text-xs sm:text-sm font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-300"
+                        className="flex items-center justify-center space-x-2 px-3 sm:px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg text-xs sm:text-sm font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl"
                       >
                         <ExternalLink className="w-3 h-3 sm:w-4 sm:h-4" />
                         <span>Live Demo</span>
@@ -357,7 +388,7 @@ export default function Home() {
                       <a 
                         href={project.githubUrl}
                         aria-label={`View source code of ${project.title} on GitHub`}
-                        className="flex items-center justify-center space-x-2 px-3 sm:px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300"
+                        className="flex items-center justify-center space-x-2 px-3 sm:px-4 py-2 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg text-xs sm:text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 shadow-lg hover:shadow-xl"
                       >
                         <Github className="w-3 h-3 sm:w-4 sm:h-4" />
                         <span>Code</span>
@@ -371,7 +402,7 @@ export default function Home() {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white dark:bg-gray-900">
+        <section id="contact" className="py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm">
           <div className="max-w-6xl mx-auto">
             <motion.div 
               className="text-center mb-12 sm:mb-16 lg:mb-20"
@@ -395,7 +426,7 @@ export default function Home() {
               viewport={{ once: true }}
             >
               {/* Contact Form */}
-              <div className="glass rounded-2xl p-6 sm:p-8 lg:p-10">
+              <div className="glass rounded-2xl p-6 sm:p-8 lg:p-10 shadow-xl">
                 <h3 className="text-xl sm:text-2xl lg:text-3xl font-semibold mb-4 sm:mb-6 text-gray-800 dark:text-gray-200">Send a Message</h3>
                 <form className="space-y-4 sm:space-y-6" onSubmit={(e) => e.preventDefault()}>
                   <div>
@@ -437,7 +468,7 @@ export default function Home() {
                   <button 
                     type="submit"
                     aria-label="Send message"
-                    className="w-full px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-300 hover-lift text-sm sm:text-base"
+                    className="w-full px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all duration-300 hover-lift text-sm sm:text-base shadow-lg hover:shadow-xl"
                   >
                     Send Message
                   </button>
@@ -456,31 +487,31 @@ export default function Home() {
                 
                 <div className="space-y-3 sm:space-y-4">
                   <a 
-                    href="mailto:alex.chen@example.com"
-                    aria-label="Send email to Alex Chen"
-                    className="flex items-center space-x-3 p-3 sm:p-4 glass rounded-lg hover-lift transition-all duration-300"
+                    href="mailto:umer.patel@example.com"
+                    aria-label="Send email to Umer Patel"
+                    className="flex items-center space-x-3 p-3 sm:p-4 glass rounded-lg hover-lift transition-all duration-300 shadow-lg hover:shadow-xl"
                   >
                     <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 flex-shrink-0" />
-                    <span className="text-sm sm:text-base text-gray-700 dark:text-gray-300">alex.chen@example.com</span>
+                    <span className="text-sm sm:text-base text-gray-700 dark:text-gray-300">umer.patel@example.com</span>
                   </a>
                   
                   <a 
-                    href="https://linkedin.com/in/alexchen"
+                    href="https://linkedin.com/in/umerpatel"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Visit Alex Chen's LinkedIn profile"
-                    className="flex items-center space-x-3 p-3 sm:p-4 glass rounded-lg hover-lift transition-all duration-300"
+                    aria-label="Visit Umer Patel's LinkedIn profile"
+                    className="flex items-center space-x-3 p-3 sm:p-4 glass rounded-lg hover-lift transition-all duration-300 shadow-lg hover:shadow-xl"
                   >
                     <Linkedin className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 flex-shrink-0" />
                     <span className="text-sm sm:text-base text-gray-700 dark:text-gray-300">LinkedIn</span>
                   </a>
                   
                   <a 
-                    href="https://github.com/alexchen"
+                    href="https://github.com/umerpatel"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Visit Alex Chen's GitHub profile"
-                    className="flex items-center space-x-3 p-3 sm:p-4 glass rounded-lg hover-lift transition-all duration-300"
+                    aria-label="Visit Umer Patel's GitHub profile"
+                    className="flex items-center space-x-3 p-3 sm:p-4 glass rounded-lg hover-lift transition-all duration-300 shadow-lg hover:shadow-xl"
                   >
                     <Github className="w-4 h-4 sm:w-5 sm:h-5 text-gray-800 dark:text-gray-200 flex-shrink-0" />
                     <span className="text-sm sm:text-base text-gray-700 dark:text-gray-300">GitHub</span>
@@ -490,8 +521,8 @@ export default function Home() {
                 <div className="pt-4 sm:pt-6">
                   <a 
                     href="/resume.pdf"
-                    aria-label="Download Alex Chen's resume"
-                    className="flex items-center justify-center space-x-2 px-4 sm:px-6 py-2 sm:py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover-lift text-sm sm:text-base"
+                    aria-label="Download Umer Patel's resume"
+                    className="flex items-center justify-center space-x-2 px-4 sm:px-6 py-2 sm:py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-all duration-300 hover-lift text-sm sm:text-base shadow-lg hover:shadow-xl"
                   >
                     <Download className="w-4 h-4 sm:w-5 sm:h-5" />
                     <span>Download Resume</span>
@@ -506,7 +537,7 @@ export default function Home() {
         <footer className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 border-t border-gray-200 dark:border-gray-800">
           <div className="max-w-7xl mx-auto text-center">
             <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400">
-              © 2024 Alex Chen. Built with Next.js, Tailwind CSS, and Framer Motion.
+              © 2024 Umer Patel. Built with Next.js, Tailwind CSS, and Framer Motion.
             </p>
           </div>
         </footer>
